@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100f1a">
+<title>A Little World for Parsa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--pink:#f1c8e7;--lav:#cbb9f4;--muted:#bcb2c9;--white:#fff8ff;--line:#efd2ff2b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 8%,#49304f 0,transparent 34%),radial-gradient(ellipse at 90% 30%,#27284b 0,transparent 35%),linear-gradient(145deg,#100f1a,#191523 55%,#111522);color:var(--white);font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:73px 73px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.12}to{opacity:.34}}
+.top{position:relative;z-index:2;max-width:1100px;margin:auto;padding:25px 24px 12px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-family:'Playfair Display',serif;font-size:20px;color:#f5d9f0}.logo span{color:var(--lav)}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+nav button{font:13px 'DM Sans',sans-serif;color:#d9d0e1;padding:9px 13px;border:1px solid transparent;border-radius:30px;background:transparent;cursor:pointer}
+nav button:hover,nav button.active{background:#ffffff12;border-color:var(--line);color:white}
+main{position:relative;z-index:1;max-width:1000px;margin:auto;padding:35px 22px 65px}
+.page{display:none;animation:appear .5s ease}.page.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:65px 15px 50px}.orb{width:76px;height:76px;border-radius:50%;margin:0 auto 25px;background:radial-gradient(circle at 35% 30%,#fff,#e6bce9 25%,#8c72ac 60%,#42365f);box-shadow:0 0 55px #c7a2ef55,0 0 100px #a37bc733;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:4px;color:#d8bce9}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+.hero h1{font-size:clamp(42px,8vw,76px);line-height:1.08;margin:20px auto 16px;max-width:800px;background:linear-gradient(100deg,#fff,#eac9f0 48%,#c9c4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:590px;margin:auto;color:#c9bfd2;font-size:16px;line-height:1.9}
+.btn{display:inline-block;padding:12px 19px;border-radius:30px;background:linear-gradient(110deg,#e8bfe2,#c7b9f1);color:#241b2d;font-weight:700;font-size:13px;border:0;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #c7a2ef44}.ghost{background:#ffffff0b;color:#f4e8f7;border:1px solid var(--line)}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.section-head,.page-title{text-align:center;margin:25px 0}.section-head h2{font-size:34px;margin:10px 0;color:#f1d8f1}.section-head p,.page-title p{color:var(--muted);font-size:14px;line-height:1.8}
+.page-title{padding:28px 0 35px}.page-title h1{font-size:clamp(38px,6vw,56px);margin:8px 0 12px;color:#f1d7f0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#ffffff0d,#ffffff05);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 15px 45px #00000018;backdrop-filter:blur(12px);transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#e7c7ee55}.card .symbol{font-size:22px;color:#e9c9ed}.card h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;margin:13px 0 8px;color:#f6e5f5}
+.card p{color:#cfc4d5;line-height:1.85;font-size:14px;margin:0}.quote{font-family:'Playfair Display',Georgia,serif;font-size:21px!important;line-height:1.7!important;color:#f6e8f4!important}
+.quote-card{text-align:center;padding:30px}.quote-card:before{content:"“";display:block;font:50px Georgia;color:#d9bce9;line-height:1}
+.list{display:grid;gap:14px;max-width:780px;margin:auto}
+.signature{text-align:center;margin:60px auto 10px;padding:30px 12px;border-top:1px solid var(--line);max-width:550px}.signature small{color:#bdb0c9;letter-spacing:1px}.signature strong{display:block;font-family:'Playfair Display',serif;font-size:23px;font-weight:500;color:#f0cce9;margin-top:12px}
+textarea{width:100%;min-height:210px;resize:vertical;background:#100e19aa;border:1px solid #dcbbe733;border-radius:16px;color:#fff4ff;padding:18px;font:15px 'DM Sans',Arial;line-height:1.8;outline:none}
+textarea:focus{border-color:#d9b8e9aa;box-shadow:0 0 0 3px #d9b8e911}
+label{display:block;color:#e9d8ed;margin:0 0 12px}.notice{color:#a99db4;font-size:12px;line-height:1.7;margin-top:15px}
+footer{position:relative;z-index:1;text-align:center;padding:20px;color:#92879e;font-size:12px;letter-spacing:1px}
+@media(max-width:680px){.top{display:block;text-align:center}.nav{justify-content:center;margin-top:16px}.hero{padding-top:45px}.grid{grid-template-columns:1fr}main{padding-left:16px;padding-right:16px}.card{padding:21px}.logo{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#" onclick="showPage('home');return false">A Little World <span>for Parsa ☾</span></a>
+  <nav>
+    <button class="active" data-page="home" onclick="showPage('home')">Home</button>
+    <button data-page="words" onclick="showPage('words')">Beautiful Words</button>
+    <button data-page="messages" onclick="showPage('messages')">Little Messages</button>
+    <button data-page="note" onclick="showPage('note')">A Quiet Note</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="orb"></div><div class="eyebrow">A LITTLE CORNER OF THE UNIVERSE</div>
+    <h1>For the days<br>that need a little light.</h1>
+    <p>A small collection of kind words, gentle reminders, and quiet moments. No expectations. Just a little space to breathe.</p>
+    <div class="actions"><button class="btn" onclick="showPage('words')">Explore the words ✦</button><button class="btn ghost" onclick="showPage('messages')">Read a little message</button></div>
+  </div>
+  <div class="section-head"><div class="eyebrow">A THOUGHT TO KEEP</div><h2>One day at a time.</h2><p>You don't need to have everything figured out today.</p></div>
+  <div class="grid">
+    <article class="card"><div class="symbol">☾</div><h3>Take your time</h3><p>There is no deadline for feeling better, learning, growing, or finding your way.</p></article>
+    <article class="card"><div class="symbol">✧</div><h3>Keep a little hope</h3><p>Small moments can become lovely memories. Let good things arrive in their own time.</p></article>
+  </div>
+  <div class="signature"><small>A WISH FROM THE HEART</small><strong>From Mohammad Kian to Parsa ♡</strong></div>
+</section>
+<section id="words" class="page">
+  <div class="page-title"><div class="eyebrow">SOFT THOUGHTS · QUIET FEELINGS</div><h1>Beautiful Words</h1><p>Words to read slowly, and keep only if they feel right.</p></div>
+  <div class="list">
+    <article class="card quote-card"><p class="quote">Some people make the world feel softer, simply by being in it. ✨</p></article>
+    <article class="card quote-card"><p class="quote">Sometimes a quiet presence can say more than a thousand words.</p></article>
+    <article class="card quote-card"><p class="quote">You deserve a life filled with peaceful mornings and genuine smiles.</p></article>
+    <article class="card quote-card"><p class="quote">Not every night lasts forever. Somewhere ahead, a new morning is waiting. 🌙</p></article>
+    <article class="card quote-card"><p class="quote">The most beautiful souls are not perfect; they are kind, thoughtful, and real.</p></article>
+    <article class="card quote-card"><p class="quote">May you never forget how much beauty can still find its way into your days.</p></article>
+    <article class="card quote-card"><p class="quote">There are feelings that stay quiet, not to hide, but because they are precious.</p></article>
+    <article class="card quote-card"><p class="quote">I hope life surprises you with happiness in the gentlest ways. 🌷</p></article>
+    <article class="card quote-card"><p class="quote">Be patient with yourself. Growing through life takes time.</p></article>
+  </div>
+  <div class="signature"><small>WITH EVERY GOOD WISH</small><strong>From Mohammad Kian to Parsa ♡</strong></div>
+</section>
+<section id="messages" class="page">
+  <div class="page-title"><div class="eyebrow">A KIND REMINDER</div><h1>Little Messages</h1><p>For a quiet moment, whenever you need one.</p></div>
+  <div class="list">
+    <article class="card"><p class="quote">You don't have to be strong every second. It's okay to take life one gentle day at a time.</p></article>
+    <article class="card"><p class="quote">May tomorrow bring a little more light, a little more calm, and a reason to smile.</p></article>
+    <article class="card"><p class="quote">Even the quietest stars are still shining. Never forget your own light. ✨</p></article>
+    <article class="card"><p class="quote">You deserve kindness that feels safe, friendship that feels easy, and days that feel peaceful.</p></article>
+    <article class="card"><p class="quote">Some beautiful things take time. Give yourself the same patience you give to others.</p></article>
+    <article class="card"><p class="quote">Your story is still unfolding. There are lovely chapters you haven't reached yet.</p></article>
+  </div>
+  <div class="signature"><small>WISHING YOU PEACE</small><strong>From Mohammad Kian to Parsa ♡</strong></div>
+</section>
+<section id="note" class="page">
+  <div class="page-title"><div class="eyebrow">A MOMENT FOR YOURSELF</div><h1>A Quiet Note</h1><p>Write a thought, a hope, or something you want to remember.</p></div>
+  <div style="max-width:700px;margin:auto">
+    <label for="thought">A little space for your thoughts</label>
+    <textarea id="thought" placeholder="Today, I want to remember..."></textarea>
+    <div class="actions"><button class="btn" onclick="saveNote()">Save note on this device</button><button class="btn ghost" onclick="clearNote()">Clear</button></div>
+    <p class="notice">Privacy: your note is saved only in this browser on this device. It is not password-protected, so someone with access to this browser may be able to read it. Avoid writing sensitive information.</p>
+    <p id="status" class="notice" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+<footer>A LITTLE PLACE OF KINDNESS · MADE WITH CARE</footer>
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const field=document.getElementById('thought');
+try{field.value=localStorage.getItem('parsaQuietNote')||'';}catch(e){}
+function saveNote(){
+  try{localStorage.setItem('parsaQuietNote',field.value);document.getElementById('status').textContent='Your note has been saved in this browser.';}
+  catch(e){document.getElementById('status').textContent='Saving is not available in this browser.';}
+}
+function clearNote(){
+  field.value='';
+  try{localStorage.removeItem('parsaQuietNote');}catch(e){}
+  document.getElementById('status').textContent='The note has been cleared.';
+}
+</script>
+</body>
+</html>
